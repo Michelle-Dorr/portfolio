@@ -1,17 +1,18 @@
 package cibertec;
 
 import java.awt.EventQueue;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import javax.swing.JFrame;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
+import javax.swing.table.DefaultTableModel;
 
 public class Ventana {
 
-	private JFrame frmTienda;
+	JFrame frmTienda;
 
 	/**
 	 * Launch the application.
@@ -165,14 +166,29 @@ public class Ventana {
 			}
 		});
 		mnNewMenu_5.add(mntmNewMenuItem_7);
-		
+
 		JMenuItem mntmNewMenuItem_8 = new JMenuItem("Ver reporte refrigeradoras");
 		mntmNewMenuItem_8.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				ReporteConfiguracion r = new ReporteConfiguracion();
 				r.setModal(true);
-				r.setVisible(true);			}
+				r.setVisible(true);
+			}
 		});
 		mnNewMenu_5.add(mntmNewMenuItem_8);
+
+		JMenuItem mntmNewMenuItem_9 = new JMenuItem("Usuarios registrados");
+		mntmNewMenuItem_9.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+
+				GuiUsers r = new GuiUsers();
+				Conexion con = new Conexion();
+				DefaultTableModel modelo = con.obtenerTablaUsuarios();
+		        r.table.setModel(modelo);
+		        r.setModal(true);
+		        r.setVisible(true);	
+			}
+		});
+		mnNewMenu_4.add(mntmNewMenuItem_9);
 	}
 }
